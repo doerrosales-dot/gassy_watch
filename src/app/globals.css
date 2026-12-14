@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #132033;
+  --ink-soft: #1c2c42;
+  --surface: #eef1f5;
+  --surface-elevated: #f7f8fa;
+  --steel: #8b7d62;
+  --steel-bright: #a89772;
+  --steel-dim: #6d634f;
+  --muted: #5c6778;
+  --line: rgba(19, 32, 51, 0.12);
+  --danger: #b54a3c;
+  --ok: #3f7a52;
+  --background: var(--surface);
+  --foreground: var(--ink);
+  /* legacy aliases used across admin UI */
+  --brass: var(--steel);
+  --brass-bright: var(--steel-bright);
+  --brass-dim: var(--steel-dim);
+  --parchment: var(--ink);
+  --parchment-muted: var(--muted);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-steel: var(--steel);
+  --color-steel-bright: var(--steel-bright);
+  --color-steel-dim: var(--steel-dim);
+  --color-muted: var(--muted);
+  --color-brass: var(--brass);
+  --color-brass-bright: var(--brass-bright);
+  --color-brass-dim: var(--brass-dim);
+  --color-parchment: var(--parchment);
+  --color-parchment-muted: var(--parchment-muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-instrument);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes dial-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hand-settle {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-dial-in {
+  animation: dial-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-hand-settle {
+  transform-origin: 100px 100px;
+  animation: hand-settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.low-stock-pulse {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.hero-classic {
+  background:
+    linear-gradient(
+      105deg,
+      #f7f8fa 0%,
+      #eef1f5 42%,
+      #d9e0ea 68%,
+      #c5d0de 100%
+    );
+}
+
+.hero-classic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 70% at 78% 48%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(19, 32, 51, 0.04), transparent 28%);
+}
+
+.hero-classic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface-elevated);
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 0.65rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: var(--ink);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: #f7f8fa;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.8rem 1.5rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--ink-soft);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.75rem 1.35rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border: 1px solid rgba(181, 74, 60, 0.35);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+
+.btn-danger:hover {
+  background: rgba(181, 74, 60, 0.08);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0.5rem;
+}
+
+.data-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0.5rem;
+  vertical-align: middle;
+}
+
+.data-table tr:hover td {
+  background: rgba(19, 32, 51, 0.03);
+}
+
+.resume-ink {
+  background:
+    radial-gradient(ellipse 90% 55% at 0% 0%, rgba(196, 149, 106, 0.18), transparent 58%),
+    #1a1714;
+}
+
+.resume-paper {
+  background-color: #f3eee4;
+  background-image: radial-gradient(rgba(36, 28, 22, 0.045) 0.65px, transparent 0.65px);
+  background-size: 3px 3px;
+}
+
+.resume-display {
+  font-family: var(--font-resume-display), Georgia, serif;
+}
+
+@media print {
+  .resume-sheet {
+    display: block !important;
+    min-height: 0 !important;
+    background: white !important;
+  }
+
+  .resume-ink,
+  .resume-paper {
+    background: white !important;
+    color: #1a1714 !important;
+    width: auto !important;
+    height: auto !important;
+    position: static !important;
+  }
+
+  .resume-ink a,
+  .resume-ink p,
+  .resume-ink h1,
+  .resume-ink li {
+    color: #1a1714 !important;
+  }
+}

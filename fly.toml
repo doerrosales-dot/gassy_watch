@@ -1,0 +1,35 @@
+# Fly.io app config for Gassy Watch Repair (Next.js + SQLite volume).
+# Deploy:
+#   fly auth login
+#   fly launch --no-deploy --copy-config --name gassy-watch-repair
+#   fly volumes create gassy_data --region sin --size 1
+#   fly secrets set AUTH_SECRET="$(openssl rand -hex 32)" APP_URL="https://gassy-watch-repair.fly.dev"
+#   fly deploy
+
+app = "gassy-watch-repair"
+primary_region = "sin"
+
+[build]
+
+[env]
+  APP_DATA_DIR = "/data"
+  PORT = "3000"
+  HOSTNAME = "0.0.0.0"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[mounts]]
+  source = "gassy_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
