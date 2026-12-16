@@ -1,0 +1,31 @@
+# Render Blueprint — Gassy Watch Repair (Next.js + SQLite disk)
+# Deploy: https://dashboard.render.com/blueprints/new?repo=https://github.com/doerrosales-dot/gassy_watch
+#
+# Persistent disk requires a paid web plan (Free cannot attach disks).
+# Uses the smallest Starter compute: 0.5 CPU / 512 MB + 1 GB disk.
+
+services:
+  - type: web
+    name: gassy-watch-repair
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    disk:
+      name: gassy-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_DATA_DIR
+        value: /data
+      - key: PORT
+        value: "3000"
+      - key: HOSTNAME
+        value: "0.0.0.0"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: APP_URL
+        fromService:
+          name: gassy-watch-repair
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
