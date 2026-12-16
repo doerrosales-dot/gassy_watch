@@ -52,7 +52,21 @@ Copy `.env.example` to `.env.local` for local overrides.
 
 ## Deploy (free test host)
 
-This app needs a **persistent volume** for SQLite and uploads. Use **Fly.io** (recommended) or **Railway**.
+This app needs a **persistent volume** for SQLite and uploads. Use **Render**, **Fly.io**, or **Railway**.
+
+### Render
+
+Uses the included `Dockerfile` + `render.yaml` Blueprint (Docker web service, disk at `/data`).
+
+1. Open the Blueprint flow: [New Blueprint → this repo](https://dashboard.render.com/blueprints/new?repo=https://github.com/doerrosales-dot/gassy_watch)
+2. Apply the Blueprint. Render generates `AUTH_SECRET` and sets `APP_URL` from the service URL.
+3. Open the service URL (usually `https://gassy-watch-repair.onrender.com`).
+
+Notes:
+
+- **Persistent disk requires Starter (or higher)** — Free web services cannot attach disks, so SQLite/uploads would be wiped on every spin-down. The Blueprint uses plan `0.5c-512mb` + 1 GB disk.
+- `APP_DATA_DIR=/data` matches the Docker/`Dockerfile` defaults.
+- Demo logins are listed above (customer / staff).
 
 ### Fly.io
 
